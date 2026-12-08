@@ -106,13 +106,26 @@
 
 ### 方式一：直接安装（面向使用者）
 
-下载 [Releases](https://github.com/ven314/bridgeai/releases) 中的安装包：
+下载 [Releases](https://github.com/ven314/bridgeai/releases/latest) 中的安装包：
 
 ```
-BridgeAI 桥梁智能设计_x.x.x_x64-setup.exe
+BridgeAI_3.10.0_x64-setup.exe   (35.8 MB)
 ```
 
-双击安装，无需 Python / Node.js 环境。
+或在 PowerShell 中直接下载：
+
+```powershell
+Invoke-WebRequest `
+  "https://github.com/ven314/bridgeai/releases/download/v3.10.0/BridgeAI_3.10.0_x64-setup.exe" `
+  -OutFile "BridgeAI_3.10.0_x64-setup.exe"
+```
+
+双击安装，无需 Python / Node.js 环境。要求 Windows 10 / 11 64 位。
+
+> ⚠️ 本程序未做代码签名，首次运行会看到 Windows SmartScreen
+> 的"未知发布者"警告。点"更多信息"→"仍要运行"即可。
+> 代码签名证书需付费购买，个人项目通常不做。
+> 如不放心，可自行从源码构建（见下方方式三）。
 
 ### 方式二：从源码运行（开发者）
 

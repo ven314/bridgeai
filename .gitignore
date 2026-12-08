@@ -112,3 +112,6 @@ backend/debug_*.py
 backend/check_*.py
 backend/fix_*.py
 backend/scan_secrets.py
+
+# 发布用安装包副本（由 CI 上传到 Release，不进仓库）
+releases/
