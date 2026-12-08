@@ -115,3 +115,10 @@ backend/scan_secrets.py
 
 # 发布用安装包副本（由 CI 上传到 Release，不进仓库）
 releases/
+
+# 图纸调试输出
+backend/drawing-audit/
+backend/render_elevations.py
+backend/check_arch_overflow.py
+backend/audit_drawing_types.py
+frontend/render_svg.py

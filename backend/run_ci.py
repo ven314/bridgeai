@@ -185,6 +185,18 @@ SCRIPTS: List[Dict[str, Any]] = [
                 "app/services/analysis/static_analysis.py"],
      "desc": "拱桥分析（三铰/两铰/半跨活载，静力平衡对照）"},
 
+    # 注意：verify_drawings_api.py 需要运行中的后端（localhost:8118），
+    # 属于端到端测试，放在 e2e 层且不纳入默认 CI。
+    # 手动运行：python verify_drawings_api.py
+
+    {"file": "verify_arch_drawing.py", "module": "drawing", "tier": "core",
+     "covers": ["app/services/drafting/arch_elevation.py"],
+     "desc": "拱桥图纸（曲线几何/要素/图幅）"},
+
+    {"file": "verify_rigid_frame_drawing.py", "module": "drawing", "tier": "core",
+     "covers": ["app/services/drafting/rigid_frame_elevation.py"],
+     "desc": "刚构桥图纸（墩梁固结）"},
+
     {"file": "verify_bridge_type_thrust.py", "module": "substructure", "tier": "core",
      "covers": ["app/services/substructure/bridge_type_thrust.py"],
      "desc": "桥型特有水平推力（拱/斜拉/悬索/刚构）"},

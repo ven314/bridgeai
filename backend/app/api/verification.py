@@ -143,7 +143,7 @@ MODULE_INFO: List[Dict[str, Any]] = [
     {
         "module": "drawing",
         "name": "施工图",
-        "checks": 181,
+        "checks": 211,
         "scripts": [
             {"file": "verify_drafting.py", "checks": 12,
              "desc": "纵剖面图",
@@ -181,6 +181,14 @@ MODULE_INFO: List[Dict[str, Any]] = [
              "desc": "下部结构施工图",
              "method": "三张图完整性 + 与计算参数一致性",
              "accuracy": "27/27 通过"},
+            {"file": "verify_arch_drawing.py", "checks": 15,
+             "desc": "拱桥图纸",
+             "method": "曲线顶点数、几何要素、图幅边界、元数据一致性",
+             "accuracy": "15/15，162 顶点 vs 梁桥 4 顶点"},
+            {"file": "verify_rigid_frame_drawing.py", "checks": 15,
+             "desc": "刚构桥图纸",
+             "method": "墩梁固结特征、无支座符号、与连续梁图对比",
+             "accuracy": "15/15 通过"},
         ],
     },
     {

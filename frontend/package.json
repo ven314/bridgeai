@@ -1,6 +1,6 @@
 {
   "name": "bridge-ai-designer-frontend",
-  "version": "3.10.0",
+  "version": "3.11.0",
   "description": "AI桥梁智能设计助手 - 前端",
   "type": "module",
   "scripts": {

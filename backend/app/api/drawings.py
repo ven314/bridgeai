@@ -53,9 +53,37 @@ async def get_drawing_params(request: BridgeDesignRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+def _elevation_for(request: BridgeDesignRequest):
+    """
+    按桥型选择立面图实现
+
+    ⚠ 为什么必须分派
+    ────────────────
+    ElevationDrawing 是按梁桥写的（水平主梁 + 竖向桥墩 + 支座）。
+    对拱桥套用会画出「一条水平直线梁」，图上没有拱——
+    用户看到的是一张与实际结构完全不符的图。
+
+    实测 v3.10.0：
+        拱桥立面图 10,743 字符，与简支梁几乎相同，
+        仅标题文字改成"拱桥"。
+
+    本函数在桥型为 ARCH 时改用 ArchElevationDrawing。
+    """
+    bt = (request.basicParams.bridgeType or ["SIMPLY_SUPPORTED"])[0]
+    if bt == "ARCH":
+        from app.services.drafting.arch_elevation import ArchElevationDrawing
+        return ArchElevationDrawing(request)
+    if bt == "RIGID_FRAME":
+        from app.services.drafting.rigid_frame_elevation import (
+            RigidFrameElevationDrawing,
+        )
+        return RigidFrameElevationDrawing(request)
+    return ElevationDrawing(request)
+
+
 def _build(request: BridgeDesignRequest, sheet: str = "A2"):
     return (
-        ElevationDrawing(request),
+        _elevation_for(request),
         CrossSectionDrawing(request),
         RebarDrawing(request),
     )
@@ -99,14 +127,24 @@ async def get_elevation(
 ):
     """纵剖面图（桥梁总体布置图）"""
     try:
-        d = ElevationDrawing(request)
+        # ⚠ 必须走桥型分派
+        # ────────────────
+        # 初版这里直接写 ElevationDrawing(request)，
+        # 导致拱桥/刚构的专用图纸虽然实现了、_build() 也接入了，
+        # 但实际出图端点仍返回梁桥图。
+        #
+        # 症状：拱桥 API 返回 10,743 字符的梁桥图（图号 B-01），
+        # 而源码里明明有 ArchElevationDrawing（16,703 字符）。
+        d = _elevation_for(request)
         svg = d.render(sheet=sheet)
+        meta = d.metadata()
         return Response(
             content=svg,
             media_type="image/svg+xml",
             headers={
-                "Content-Disposition": 'inline; filename="B-01-elevation.svg"',
-                "X-Drawing-Code": "B-01",
+                "Content-Disposition": (
+                    f'inline; filename="{meta.get("code", "B-01")}-elevation.svg"'),
+                "X-Drawing-Code": meta.get("code", "B-01"),
             },
         )
     except Exception as e:

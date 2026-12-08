@@ -4,3 +4,16 @@ pydantic==2.5.0
 pydantic-settings==2.1.0
 python-multipart==0.0.6
 python-dotenv==1.0.0
+
+# PDF 生成与解析
+#
+# 计算书与图纸的 PDF 输出需要 reportlab；
+# pypdf 用于验证 PDF 结构正确性（页数、文本可提取）。
+reportlab==5.0.0
+pypdf==6.18.0
+
+# 图像处理
+#
+# reportlab 依赖 Pillow 绘制嵌入图片。
+# ⚠ 打包时不可排除 PIL，否则 PDF 生成会失败。
+Pillow==12.3.0

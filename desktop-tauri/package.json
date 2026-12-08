@@ -1,6 +1,6 @@
 {
   "name": "bridge-ai-designer-desktop",
-  "version": "3.10.0",
+  "version": "3.11.0",
   "description": "BridgeAI 桥梁智能设计 — Tauri 桌面版",
   "private": true,
   "scripts": {

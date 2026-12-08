@@ -168,7 +168,7 @@ dependencies = [
 
 [[package]]
 name = "bridge-ai-designer"
-version = "3.10.0"
+version = "3.11.0"
 dependencies = [
  "serde",
  "serde_json",
