@@ -1,0 +1,168 @@
+/* ═══════════════════════════════════════════════════════
+   分析结果页 - 专业工程仪表盘
+   ═══════════════════════════════════════════════════════ */
+
+.result-page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px var(--s-6);
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.result-title {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--c-text);
+  letter-spacing: -0.01em;
+  margin-left: var(--s-3);
+}
+
+.result-title .subtitle {
+  color: var(--c-text-3);
+  font-weight: 450;
+  margin-left: 8px;
+  padding-left: 10px;
+  border-left: 1px solid var(--c-border-light);
+}
+
+.result-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--s-5) var(--s-6);
+}
+
+/* 结果页标签：胶囊化 */
+.result-content .ant-tabs-card > .ant-tabs-nav {
+  background: var(--c-surface-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  padding: 5px;
+  margin-bottom: var(--s-4);
+}
+.result-content .ant-tabs-card > .ant-tabs-nav::before { display: none !important; }
+.result-content .ant-tabs-card > .ant-tabs-nav .ant-tabs-nav-wrap { padding: 0 !important; }
+.result-content .ant-tabs-card > .ant-tabs-nav .ant-tabs-tab {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--c-text-2) !important;
+  padding: 6px 14px !important;
+  border-radius: var(--r-sm) !important;
+  margin-right: 2px !important;
+  font-size: 12px !important;
+  height: auto !important;
+}
+
+.result-content .ant-tabs-card > .ant-tabs-nav .ant-tabs-tab:hover {
+  background: var(--c-surface-hover) !important;
+  color: var(--c-text) !important;
+}
+
+.result-content .ant-tabs-card > .ant-tabs-nav .ant-tabs-tab.ant-tabs-tab-active,
+.result-content .ant-tabs-card > .ant-tabs-nav .ant-tabs-tab.ant-tabs-tab-active:hover {
+  background: var(--grad-accent) !important;
+  border-color: transparent !important;
+  box-shadow: 0 2px 10px rgba(46, 107, 230, 0.25) !important;
+}
+
+.result-content .ant-tabs-card > .ant-tabs-nav .ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.result-content .ant-tabs-content {
+  padding: var(--s-5);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-card);
+  min-height: 500px;
+  animation: fadeIn 0.18s ease;
+}
+
+/* 标签内容淡入 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── 统计卡强调顶边 ───────────────────────────────────── */
+.stat-accent-primary { box-shadow: inset 0 2px 0 rgba(46, 107, 230, 0.75), var(--shadow-card) !important; }
+.stat-accent-success { box-shadow: inset 0 2px 0 rgba(30, 158, 80, 0.75), var(--shadow-card) !important; }
+.stat-accent-warning { box-shadow: inset 0 2px 0 rgba(181, 130, 15, 0.75), var(--shadow-card) !important; }
+.stat-accent-danger  { box-shadow: inset 0 2px 0 rgba(214, 69, 69, 0.75), var(--shadow-card) !important; }
+
+/* ── 品牌化加载态 ─────────────────────────────────────── */
+.analysis-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 110px 0 90px;
+}
+
+.analysis-loader-mark {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: var(--grad-accent);
+  box-shadow: 0 6px 24px rgba(46, 107, 230, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  animation: loaderFloat 2.4s ease-in-out infinite;
+}
+
+.analysis-loader-mark svg { width: 34px; height: 34px; }
+
+.analysis-loader-text {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--c-text);
+}
+
+.analysis-loader-sub {
+  font-size: 11px;
+  color: var(--c-text-3);
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+}
+
+.analysis-loader-bar {
+  width: 210px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--c-surface-3);
+  overflow: hidden;
+  position: relative;
+}
+
+.analysis-loader-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  border-radius: 2px;
+  background: var(--grad-accent);
+  animation: loaderSlide 1.3s ease-in-out infinite;
+}
+
+@keyframes loaderFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes loaderSlide {
+  from { left: -40%; }
+  to { left: 100%; }
+}

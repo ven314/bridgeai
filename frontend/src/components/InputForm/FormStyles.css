@@ -1,0 +1,264 @@
+/* ═══════════════════════════════════════════════════════
+   设计向导：左栏步骤导航 + 右侧表单
+   （DesignPage 与各表单组件共用本文件）
+   ═══════════════════════════════════════════════════════ */
+
+.design-page {
+  height: 100%;
+  display: flex;
+  overflow: hidden;
+}
+
+/* ── 左侧步骤导航 ─────────────────────────────────────── */
+.design-sidebar {
+  width: 224px;
+  min-width: 224px;
+  background: var(--c-surface);
+  border-right: 1px solid var(--c-border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.sidebar-title {
+  padding: var(--s-5) var(--s-4) var(--s-3);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--c-text-3);
+  text-transform: uppercase;
+}
+
+.sidebar-step {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 9px var(--s-4);
+  cursor: pointer;
+  position: relative;
+  transition: background 0.1s;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  font-family: inherit;
+}
+
+.sidebar-step:hover:not(:disabled) { background: var(--c-surface-2); }
+.sidebar-step:disabled { cursor: not-allowed; opacity: 0.4; }
+.sidebar-step.active { background: var(--c-primary-bg); }
+.sidebar-step.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--grad-accent);
+}
+
+/* 步骤之间的纵向连线 */
+.sidebar-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--s-4) + 10px);
+  bottom: -7px;
+  width: 1px;
+  height: 14px;
+  background: var(--c-border);
+}
+.sidebar-step.active::after { background: rgba(46, 107, 230, 0.4); }
+.sidebar-step.done::after { background: rgba(30, 158, 80, 0.45); }
+
+.step-number {
+  width: 21px;
+  height: 21px;
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  font-family: var(--mono);
+  flex-shrink: 0;
+  border: 1px solid var(--c-border);
+  color: var(--c-text-3);
+  background: var(--c-surface-2);
+  transition: all 0.15s;
+}
+
+.sidebar-step.active .step-number {
+  border-color: transparent;
+  color: #ffffff;
+  background: var(--grad-accent);
+  box-shadow: 0 0 0 3px rgba(46, 107, 230, 0.12), 0 2px 8px rgba(46, 107, 230, 0.25);
+}
+
+.sidebar-step.done .step-number {
+  border-color: rgba(30, 158, 80, 0.45);
+  color: var(--c-success);
+  background: var(--c-success-bg);
+}
+
+.step-label {
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--c-text-2);
+  letter-spacing: 0.01em;
+}
+
+.sidebar-step.active .step-label { color: var(--c-text); font-weight: 550; }
+.sidebar-step.done .step-label { color: var(--c-text-3); }
+
+.step-icon {
+  font-size: 11px;
+  color: var(--c-text-3);
+  margin-right: 2px;
+}
+.sidebar-step.active .step-icon { color: var(--c-primary); }
+
+/* 进度条 */
+.sidebar-progress {
+  margin-top: auto;
+  padding: var(--s-4);
+  border-top: 1px solid var(--c-border);
+}
+
+.sidebar-progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--c-text-3);
+  margin-bottom: 6px;
+}
+
+.sidebar-progress-pct {
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--c-text-2);
+}
+
+.sidebar-progress-bar {
+  height: 4px;
+  background: var(--c-surface-3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.sidebar-progress-fill {
+  height: 100%;
+  background: var(--grad-accent);
+  border-radius: 2px;
+  transition: width 0.25s ease;
+}
+
+/* ── 右侧表单区 ───────────────────────────────────────── */
+.design-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--s-8) var(--s-10);
+}
+
+.form-container { max-width: 880px; }
+
+.form-title {
+  font-size: 19px !important;
+  font-weight: 650 !important;
+  margin-bottom: var(--s-6) !important;
+  color: var(--c-text) !important;
+  letter-spacing: -0.02em !important;
+  padding-left: 14px;
+  position: relative;
+}
+
+/* 标题左侧的渐变竖条，呼应品牌色 */
+.form-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 3px;
+  bottom: 3px;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--grad-accent);
+}
+
+.divider-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--c-text-3);
+  text-transform: uppercase;
+}
+
+.form-tips {
+  margin: var(--s-5) 0;
+  padding: 10px 14px;
+  background: var(--c-primary-bg);
+  border: 1px solid rgba(46, 107, 230, 0.25);
+  border-radius: var(--r-sm);
+  color: var(--c-text-2);
+  font-size: 12px;
+}
+
+.form-actions {
+  margin-top: var(--s-8);
+  display: flex;
+  gap: var(--s-3);
+  justify-content: flex-end;
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--c-border);
+}
+
+.start-btn {
+  font-weight: 600;
+  height: 38px !important;
+  padding: 0 var(--s-6) !important;
+  font-size: 13px !important;
+}
+
+/* 参数提示 Alert：与卡片区分的轻提示样式 */
+.form-hint-alert.ant-alert-info { border-style: dashed !important; background: rgba(46, 107, 230, 0.05) !important; }
+
+/* ── 参数确认汇总 ─────────────────────────────────────── */
+.summary-card {
+  margin-bottom: var(--s-3);
+}
+
+.summary-card .ant-card-head { min-height: 36px !important; }
+
+.summary-estimate { margin-bottom: var(--s-4); }
+
+/* ── 桥型选择网格 ─────────────────────────────────────── */
+.bridge-type-checkboxes {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+
+.bridge-type-checkboxes .ant-checkbox-wrapper {
+  margin: 0 !important;
+  padding: 8px 12px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  transition: all 0.12s;
+  font-size: 12px;
+  white-space: nowrap;
+  background: var(--c-surface);
+}
+
+.bridge-type-checkboxes .ant-checkbox-wrapper:hover {
+  border-color: var(--c-border-light);
+  background: var(--c-surface-2);
+  transform: translateY(-1px);
+}
+
+.bridge-type-checkboxes .ant-checkbox-wrapper-checked {
+  border-color: rgba(46, 107, 230, 0.55);
+  background: var(--c-primary-bg);
+  color: var(--c-primary);
+  box-shadow: 0 0 0 1px rgba(46, 107, 230, 0.2), 0 2px 10px rgba(46, 107, 230, 0.1);
+}

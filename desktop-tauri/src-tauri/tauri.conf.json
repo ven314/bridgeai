@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "BridgeAI 桥梁智能设计",
+  "version": "3.10.0",
+  "identifier": "com.bridgeai.designer",
+  "build": {
+    "frontendDist": "./dist-stub",
+    "beforeBuildCommand": "",
+    "beforeDevCommand": ""
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": null
+    },
+    "withGlobalTauri": false
+  },
+  "plugins": {
+    "updater": {
+      "active": true,
+      "endpoints": [
+        "https://bridgeai.example.com/updates/latest.json"
+      ],
+      "dialog": false,
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEYwQTUzODJEQUJGNEFFQkQKUldTOXJ2U3JMVGlsOEJObVQ1a2ExQ0VKR080d245eXI5VmgvdWhEOTFwdkgvWlJSRDUwVXFiSXIK"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "createUpdaterArtifacts": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../../frontend/dist/": "frontend_dist/",
+      "../../backend/dist/bridge-backend/": "backend/"
+    },
+    "copyright": "BridgeAI",
+    "category": "Productivity",
+    "shortDescription": "桥梁智能设计",
+    "longDescription": "桥梁结构分析、抗风抗震验算、参数优化与三维可视化。计算依据 JTG D60、JTG 3362、JTG/T 3360、JTG/T 2231 等规范。",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["SimpChinese"],
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}

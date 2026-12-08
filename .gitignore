@@ -1,0 +1,114 @@
+# ══════════════════════════════════════════════════════════
+# BridgeAI 项目 .gitignore
+#
+# 本项目的源码约 13 MB，但完整工作目录达 3.5 GB，
+# 绝大部分是构建产物与依赖。以下规则把它们全部排除。
+# ══════════════════════════════════════════════════════════
+
+# ── Node.js ──
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ── 前端构建产物 ──
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── 后端打包产物（大文件）──
+#
+# backend/dist 是 PyInstaller 单文件可执行程序（83 MB），
+# backend/build 是打包中间文件（47 MB）。
+# 这些都能由 desktop-tauri/scripts/build-backend.js 重新生成，
+# 不应进入版本控制。
+backend/dist/
+backend/build/
+backend/*.spec
+!backend/bridge-backend.spec.template
+
+# ── Tauri / Rust 构建产物（约 3 GB）──
+desktop-tauri/src-tauri/target/
+desktop-tauri/dist/
+desktop-tauri/src-tauri/gen/
+
+# ── 运行时输出目录（测试与演示产物）──
+#
+# 这些是验证脚本生成的 HTML/PNG/DXF 等，
+# 数量多、体积大、且可由脚本重新生成。
+backend/drafting-output/
+backend/calc-output/
+backend/audit-output/
+backend/boundary-output/
+backend/real-project-output/
+backend/output/
+backend/.ci-cache/
+*.dxf
+*.pdf
+
+# ── 环境变量与密钥 ──
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+*.p12
+*.pfx
+.tauri/
+
+# ── 签名 ──
+*.sig
+!desktop-tauri/src-tauri/tauri.conf.json
+
+# ── IDE ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── 操作系统 ──
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── 日志 ──
+*.log
+logs/
+
+# ── 临时文件 ──
+*.tmp
+*.temp
+*.bak
+*.orig
+
+# ── 开发过程产物（截图、临时调试脚本）──
+#
+# ui-audit / visual-checks 是开发时用于检查界面的截图，
+# 数量多且非源码。
+frontend/ui-audit/
+frontend/visual-checks/
+frontend/tests/
+frontend/public/*.png
+frontend/public/*.jpg
+
+# 临时调试脚本（保留的验证脚本不在此列）
+backend/debug_*.py
+backend/check_*.py
+backend/fix_*.py
+backend/scan_secrets.py

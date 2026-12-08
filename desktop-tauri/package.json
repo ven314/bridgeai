@@ -1,0 +1,19 @@
+{
+  "name": "bridge-ai-designer-desktop",
+  "version": "3.10.0",
+  "description": "BridgeAI 桥梁智能设计 — Tauri 桌面版",
+  "private": true,
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build:frontend": "node scripts/build-frontend.js",
+    "build:backend": "node scripts/build-backend.js",
+    "build": "npm run build:frontend && npm run build:backend",
+    "dist": "npm run build && tauri build",
+    "dist:debug": "npm run build && tauri build --debug",
+    "manifest": "node scripts/gen-update-manifest.js"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.1.0"
+  }
+}
