@@ -143,7 +143,7 @@ MODULE_INFO: List[Dict[str, Any]] = [
     {
         "module": "drawing",
         "name": "施工图",
-        "checks": 211,
+        "checks": 187,
         "scripts": [
             {"file": "verify_drafting.py", "checks": 12,
              "desc": "纵剖面图",
@@ -161,7 +161,7 @@ MODULE_INFO: List[Dict[str, Any]] = [
              "desc": "构造详图",
              "method": "验证三张详图完整性与尺寸合理性",
              "accuracy": "—"},
-            {"file": "verify_svg_pdf.py", "checks": 56,
+            {"file": "verify_svg_pdf.py", "checks": 32,
              "desc": "SVG→PDF 转换",
              "method": "图元数与坐标范围检查",
              "accuracy": "转换耗时 0~33ms"},

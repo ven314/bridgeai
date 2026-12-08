@@ -17,3 +17,18 @@ pypdf==6.18.0
 # reportlab 依赖 Pillow 绘制嵌入图片。
 # ⚠ 打包时不可排除 PIL，否则 PDF 生成会失败。
 Pillow==12.3.0
+
+# DXF 验证（仅测试用）
+#
+# ⚠ 必须声明，否则 CI 失败
+# ────────────────────────
+# verify_dxf.py 用 ezdxf 解析导出的 DXF 文件，
+# 验证格式合法性与图元数量。
+#
+# 本地开发环境通常已全局安装 ezdxf，所以直接跑能通过；
+# 但 GitHub Actions 的干净环境只装 requirements.txt，
+# 缺 ezdxf 会导致 verify_dxf.py 报 ModuleNotFoundError。
+#
+# 症状（v3.11.0 首次 CI）：
+#   脚本: 41/43 通过，verify_dxf.py 与 verify_drawing_set.py 失败
+ezdxf==1.4.5

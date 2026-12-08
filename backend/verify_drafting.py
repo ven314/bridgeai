@@ -11,7 +11,7 @@ from app.models.bridge import (
 )
 from app.services.drafting.elevation import ElevationDrawing
 
-OUT = Path(__file__).resolve().parent / "drafting-output"
+OUT = (Path(__file__).resolve().parent / "drafting-output" / "verify_drafting")
 OUT.mkdir(exist_ok=True)
 
 results = []

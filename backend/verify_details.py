@@ -11,7 +11,7 @@ from app.models.bridge import (
 )
 from app.services.drafting.details import DetailDrawing
 
-OUT = Path(__file__).resolve().parent / "drafting-output"
+OUT = (Path(__file__).resolve().parent / "drafting-output" / "verify_details")
 OUT.mkdir(exist_ok=True)
 
 results = []

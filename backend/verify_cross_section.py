@@ -11,7 +11,7 @@ from app.models.bridge import (
 )
 from app.services.drafting.cross_section import CrossSectionDrawing
 
-OUT = Path(__file__).resolve().parent / "drafting-output"
+OUT = (Path(__file__).resolve().parent / "drafting-output" / "verify_cross_section")
 OUT.mkdir(exist_ok=True)
 
 results = []

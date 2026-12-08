@@ -17,7 +17,7 @@ from app.services.drafting.substructure_drawings import (
     PierDrawing, PileDrawing, PileCapDrawing,
 )
 
-OUT = Path(__file__).resolve().parent / "drafting-output"
+OUT = (Path(__file__).resolve().parent / "drafting-output" / "verify_substructure_drawings")
 OUT.mkdir(exist_ok=True)
 
 results = []

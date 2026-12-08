@@ -11,7 +11,7 @@ from app.models.bridge import (
 )
 from app.services.drafting.rebar_drawing import RebarDrawing
 
-OUT = Path(__file__).resolve().parent / "drafting-output"
+OUT = (Path(__file__).resolve().parent / "drafting-output" / "verify_rebar_drawing")
 OUT.mkdir(exist_ok=True)
 
 results = []

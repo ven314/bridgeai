@@ -30,7 +30,7 @@ from app.services.drafting.rebar_drawing import RebarDrawing
 from app.services.drafting.details import DetailDrawing
 from app.services.drafting.dxf import DrawingToDxf
 
-OUT = Path(__file__).resolve().parent / "drafting-output"
+OUT = (Path(__file__).resolve().parent / "drafting-output" / "verify_dxf")
 OUT.mkdir(exist_ok=True)
 
 results = []

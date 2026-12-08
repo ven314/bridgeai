@@ -14,7 +14,7 @@ from app.services.drafting.cross_section import CrossSectionDrawing
 from app.services.drafting.rebar_drawing import RebarDrawing
 from app.services.drafting.drawing_set import DrawingSetPdf
 
-OUT = Path(__file__).resolve().parent / "drafting-output"
+OUT = (Path(__file__).resolve().parent / "drafting-output" / "verify_drawing_set")
 OUT.mkdir(exist_ok=True)
 
 results = []
