@@ -106,7 +106,7 @@
 
 ### 方式一：直接安装（面向使用者）
 
-下载 [Releases](https://github.com/Goshine/bridgeai/releases) 中的安装包：
+下载 [Releases](https://github.com/ven314/bridgeai/releases) 中的安装包：
 
 ```
 BridgeAI 桥梁智能设计_x.x.x_x64-setup.exe
